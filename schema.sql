@@ -1,0 +1,14 @@
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS short_url DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE short_url;
+
+-- 创建短链接表
+CREATE TABLE IF NOT EXISTS short_urls (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键ID',
+    short_code VARCHAR(10) NOT NULL UNIQUE COMMENT '短码',
+    long_url TEXT NOT NULL COMMENT '长链接',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    INDEX idx_short_code (short_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='短链接映射表';

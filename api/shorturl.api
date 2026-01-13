@@ -1,0 +1,34 @@
+syntax = "v1"
+
+info (
+	title:   "短链接服务"
+	desc:    "短链接生成和重定向服务"
+	author:  "pencil"
+	version: "1.0"
+)
+
+type (
+	// 创建短链接请求
+	ShortenRequest {
+		Url string `json:"url" validate:"required"`
+	}
+	// 创建短链接响应
+	ShortenResponse {
+		ShortUrl  string `json:"short_url"`
+		ShortCode string `json:"short_code"`
+		LongUrl   string `json:"long_url"`
+	}
+	// 重定向请求
+	RedirectRequest {
+		ShortCode string `path:"shortCode"`
+	}
+)
+
+service shortUrl {
+	@handler ShortenHandler
+	post /api/shorten (ShortenRequest) returns (ShortenResponse)
+
+	@handler RedirectHandler
+	get /:shortCode (RedirectRequest)
+}
+

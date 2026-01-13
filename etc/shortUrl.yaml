@@ -1,0 +1,25 @@
+Name: shorturl
+Host: 0.0.0.0
+Port: 8089
+
+# 日志配置
+Log:
+  ServiceName: shorturl-api
+  Mode: console # console｜file
+  Level: debug # debug prod环境，改成info
+  Stat: false
+  KeepDays: 1 # 日志保留多少天
+  Encoding: plain
+
+# MySQL 配置
+MySQL:
+  Host: localhost
+  Port: 3306
+  User: root
+  Password: "12345678"
+  Database: short_url
+
+# 短链接配置
+ShortURL:
+  Length: 6
+  Domain: "http://localhost:8089"
